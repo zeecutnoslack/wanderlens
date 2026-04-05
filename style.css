@@ -1,0 +1,512 @@
+/* ============================================================
+   Wanderlens – style.css
+   Covers all assignment requirements:
+   1.  Skip-to-main   (position + :focus)
+   2.  Accessible nav  (flex + 3+ properties)
+   3.  Grid & Flex
+   4.  Box model
+   5.  Color contrast / WAVE-friendly colors
+   8.  position + :focus  (skip link)
+   9.  Nav – 3+ CSS properties
+   10. Images – border, padding, border-radius
+   11. Grid – dest-grid, about-grid, stats-grid
+   12. Flex – nav-list, flex-gallery
+   13. :hover pseudo-class with transition
+   14. :nth-child selector (gallery alternating border-radius)
+   ============================================================ */
+
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --clr-bg:       #f5f0eb;
+  --clr-surface:  #ffffff;
+  --clr-primary:  #1a3c34;   /* deep forest green */
+  --clr-accent:   #c8832a;   /* warm amber */
+  --clr-text:     #1c1c1c;
+  --clr-muted:    #5c5c5c;
+  --clr-nav-bg:   #1a3c34;
+  --clr-nav-link: #e8ddd0;
+  --clr-nav-hover:#c8832a;
+  --clr-footer:   #111f1b;
+
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body:    'Trebuchet MS', 'Segoe UI', sans-serif;
+
+  --radius-sm:    6px;
+  --radius-md:    14px;
+  --radius-lg:    28px;
+  --radius-pill:  999px;
+
+  --shadow-card:  0 4px 18px rgba(0,0,0,0.12);
+  --shadow-img:   0 6px 24px rgba(0,0,0,0.18);
+
+  --transition:   0.28s ease;
+}
+
+/* ── Reset / Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--clr-primary);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--clr-accent);
+  text-decoration: none;
+}
+
+/* ── 1 & 8: Skip-to-Main (position + :focus) ────────────── */
+/*
+   The link is positioned off-screen using absolute positioning.
+   It only becomes visible when it receives keyboard focus.
+   Requirement: use position property + :focus pseudo-class.
+*/
+.skip-link {
+  position: absolute;
+  top: -100px;          /* hidden above the viewport */
+  left: 1rem;
+  background-color: var(--clr-accent);
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  font-weight: bold;
+  border-radius: var(--radius-sm);
+  z-index: 9999;
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: 1rem;            /* slides into view on focus */
+  outline: 3px solid var(--clr-primary);
+  outline-offset: 3px;
+}
+
+/* ── 2, 9, 12: Accessible, Styled Navigation (flex + 3+ props) ── */
+/*
+   Requirement 9: at least three CSS properties on nav.
+   Properties used: background-color, display (flex), gap,
+   padding, font-weight, letter-spacing, text-transform,
+   border-bottom, transition, :hover.
+*/
+.site-header {
+  display: flex;                      /* flex – req 12 */
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--clr-nav-bg);
+  padding: 0.9rem 2rem;
+  border-bottom: 4px solid var(--clr-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--clr-nav-link);
+  letter-spacing: 0.04em;
+}
+
+nav[aria-label] {
+  display: flex;
+  align-items: center;
+}
+
+/* Requirement 12: flex on nav-list */
+.nav-list {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+/* Requirement 9: 3+ properties on nav links */
+.nav-link {
+  color: var(--clr-nav-link);         /* property 1 */
+  font-weight: 600;                   /* property 2 */
+  letter-spacing: 0.06em;             /* property 3 */
+  text-transform: uppercase;          /* property 4 */
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Requirement 13: hover pseudo-class with transition */
+.nav-link:hover,
+.nav-link:focus {
+  background-color: var(--clr-accent);
+  color: #ffffff;
+  outline: none;
+}
+
+.nav-link.active {
+  background-color: rgba(200, 131, 42, 0.25);
+  color: #ffd28a;
+}
+
+/* ── Hero Section (flex + box model) ───────────────────── */
+.hero {
+  display: flex;              /* flex – req 12 */
+  align-items: center;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: 1rem;
+}
+
+.hero-text h1 span {
+  color: var(--clr-accent);
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  color: var(--clr-muted);
+  margin-bottom: 1.8rem;
+}
+
+.hero-image-wrap {
+  flex: 1;
+}
+
+/* Requirement 10: images – border, padding, border-radius */
+.hero-img {
+  border: 5px solid var(--clr-accent);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-img);
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Requirement 13: hover on hero image */
+.hero-img:hover {
+  transform: scale(1.03) rotate(-1deg);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.28);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--clr-accent);
+  color: #ffffff;
+  padding: 0.75rem 1.8rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-primary);
+  transform: translateY(-2px);
+}
+
+/* ── Featured Destinations – Grid (req 11) ──────────────── */
+.destinations {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.destinations h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Requirement 11: grid with at least 2 columns */
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 columns */
+  gap: 1.8rem;
+}
+
+.dest-card {
+  background-color: var(--clr-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Requirement 13: hover pseudo-class with transition */
+.dest-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+
+/* Requirement 10: box model on images – border, padding, border-radius */
+.dest-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border: 4px solid var(--clr-accent);
+  padding: 5px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  display: block;
+  background-color: var(--clr-surface);
+}
+
+.dest-info {
+  padding: 1.2rem 1.4rem 1.5rem;
+}
+
+.dest-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.dest-info p {
+  color: var(--clr-muted);
+  font-size: 0.92rem;
+}
+
+/* ── Page Intro Banner ──────────────────────────────────── */
+.page-intro {
+  background-color: var(--clr-primary);
+  color: #e8ddd0;
+  text-align: center;
+  padding: 3.5rem 2rem 2.5rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #ffd28a;
+  margin-bottom: 0.6rem;
+}
+
+.page-intro p {
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #c9bfb3;
+}
+
+/* ── Gallery – Flex + nth-child (req 12, 14) ────────────── */
+.gallery-section {
+  max-width: 1200px;
+  margin: 3rem auto 4rem;
+  padding: 0 2rem;
+}
+
+/* Requirement 12: flex on gallery */
+.flex-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  justify-content: center;
+}
+
+.gallery-item {
+  flex: 1 1 280px;
+  max-width: 360px;
+  margin: 0;
+}
+
+/* Requirement 10: box model – border, padding, border-radius on all gallery images */
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border: 4px solid var(--clr-primary);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-img);
+  background-color: var(--clr-surface);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+/* Requirement 13: hover on gallery images */
+.gallery-item img:hover {
+  transform: scale(1.04);
+  border-color: var(--clr-accent);
+}
+
+/* Requirement 14: nth-child – alternating border-radius on gallery images */
+.gallery-item:nth-child(odd) img {
+  border-radius: var(--radius-lg);          /* pill-ish on odd */
+}
+
+.gallery-item:nth-child(even) img {
+  border-radius: var(--radius-sm);          /* sharp on even */
+}
+
+.gallery-item figcaption {
+  text-align: center;
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  font-style: italic;
+}
+
+/* ── About Page – Grid (req 11) ─────────────────────────── */
+.about-section {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+/* Requirement 11: grid – 2 columns */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 1.6rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.about-text h2:first-child {
+  margin-top: 0;
+}
+
+.about-text p {
+  color: var(--clr-muted);
+  margin-bottom: 1rem;
+}
+
+/* Requirement 10: box model on portrait image */
+.about-portrait img {
+  width: 100%;
+  border: 6px solid var(--clr-primary);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-img);
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.about-portrait img:hover {
+  transform: rotate(1.5deg) scale(1.02);
+}
+
+/* ── Stats Grid (req 11) ────────────────────────────────── */
+.stats-section {
+  background-color: var(--clr-primary);
+  padding: 3rem 2rem;
+  margin-top: 2rem;
+}
+
+.stats-section h2 {
+  color: #ffd28a;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+/* Requirement 11: grid – 4 columns */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.stat-box {
+  background-color: rgba(255,255,255,0.08);
+  border: 2px solid var(--clr-accent);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+/* Requirement 13: hover on stat boxes */
+.stat-box:hover {
+  background-color: rgba(200, 131, 42, 0.18);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--clr-accent);
+  font-weight: bold;
+  line-height: 1;
+}
+
+.stat-label {
+  color: #c9bfb3;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.site-footer {
+  background-color: var(--clr-footer);
+  color: #c9bfb3;   /* lightened from #888 to pass WCAG AA contrast on dark bg */
+  text-align: center;
+  padding: 1.4rem 2rem;
+  font-size: 0.88rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .dest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-header {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
